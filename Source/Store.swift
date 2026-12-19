@@ -186,22 +186,39 @@ final class Store: ObservableObject {
         }
     }
 
-    func selectFolder() {
+    func selectFolder(suggested: URL? = nil) {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.canCreateDirectories = true
+        panel.canCreateDirectories = suggested == nil
         panel.prompt = "Enable Sync"
         panel.message = "Choose iCloud Drive or a private folder inside it. Your snippets will be saved as plain text in a CopyShelf Sync folder and merged with any existing library there."
+        if let suggested {
+            panel.directoryURL = suggested
+            panel.message = "Select CopyShelf Sync in iCloud Drive → Documents → CopyShelf to merge your snippets with this Mac. The files are readable JSON. Click Cancel to keep this Mac local."
+        }
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let scoped = url.startAccessingSecurityScopedResource()
         do {
+            if suggested != nil {
+                let values = try url.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemIsSharedKey])
+                guard url.lastPathComponent == FolderSync.directoryName, values.isUbiquitousItem == true,
+                      values.ubiquitousItemIsShared != true else {
+                    throw Issue("Choose the private CopyShelf Sync folder in iCloud Drive. Retry in Settings → Choose Sync Folder.")
+                }
+                let names = try FileManager.default.contentsOfDirectory(atPath: url.path)
+                guard names.contains(where: { ($0.hasPrefix("shelf-") && $0.hasSuffix(".json")) ||
+                                               ($0.hasPrefix(".shelf-") && $0.hasSuffix(".json.icloud")) }) else {
+                    throw Issue("No library has downloaded here yet. Once iCloud Drive finishes syncing, use Settings → Choose Sync Folder.")
+                }
+            }
             try remember(url)
             beginSync(url)
         } catch {
             if scoped { url.stopAccessingSecurityScopedResource() }
-            syncFailure = error.localizedDescription
+            if suggested != nil { problem = error.localizedDescription }
+            else { syncFailure = error.localizedDescription }
         }
     }
     private func remember(_ url: URL) throws {

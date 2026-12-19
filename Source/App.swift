@@ -56,6 +56,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
         panel.contentViewController = host
         #if QA
         QA.run(store: store, state: state, panel: panel, show: showPicker, manage: manage)
+        #else
+        let arguments = CommandLine.arguments
+        if let position = arguments.firstIndex(of: "--setup-icloud"), position + 1 < arguments.count,
+           !store.shared, store.loadFailure == nil {
+            let folder = URL(fileURLWithPath: arguments[position + 1], isDirectory: true)
+            if folder.lastPathComponent == FolderSync.directoryName {
+                DispatchQueue.main.async { [weak self] in
+                    self?.manage(nil)
+                    self?.store.selectFolder(suggested: folder)
+                }
+            }
+        }
         #endif
     }
 

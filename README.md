@@ -1,6 +1,17 @@
 # CopyShelf
 
-CopyShelf is a native menu bar app for Apple silicon Macs running macOS 26 or later. Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+CopyShelf is a native menu bar app for macOS 26 or later. Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+
+## Install on a second Mac
+
+The universal disk image supports Apple silicon and Intel Macs. The installer copies CopyShelf to the current user’s Applications folder. It leaves existing installations alone.
+
+1. In Finder, open **iCloud Drive → Documents → CopyShelf → Install CopyShelf.dmg**.
+2. Open **Install CopyShelf**, then click **Install & Open**.
+3. Check that the selected folder is **iCloud Drive → Documents → CopyShelf → CopyShelf Sync**. Click **Enable Sync**. Cancel to continue with a local library.
+4. Open **Manage** and check the number of snippets. After setup, eject the disk image. You can turn on **Launch at login** separately in Settings.
+
+If you already have the app or the folder is still downloading, use **Settings → Choose Sync Folder** when the files appear. Both Macs need access to the same private iCloud Drive folder. Each Mac grants folder access separately.
 
 ## Copy your first snippet
 
@@ -53,6 +64,7 @@ Open **CopyShelf.xcodeproj** in Xcode. The scripts use the full Xcode installati
 | Command from the project directory | Purpose |
 | --- | --- |
 | `Tools/build.sh` | Build and verify the release app |
+| `Tools/installer.sh` | Build a universal disk image and test the installer in a temporary directory |
 | `Tools/check.sh` | Test the data model and sync with two simulated Macs |
 | `Tools/app-check.sh` | Run an isolated test build with a private pasteboard and temporary sample data |
 
