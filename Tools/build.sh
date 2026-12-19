@@ -5,7 +5,12 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Develope
 out="${1:-$TMPDIR/CopyShelfRelease}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"
-xcrun xcodebuild -project CopyShelf.xcodeproj -scheme CopyShelf -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath "$out" -quiet build
+xcrun xcodebuild -project CopyShelf.xcodeproj -scheme CopyShelf -configuration Release \
+   -destination 'generic/platform=macOS' -derivedDataPath "$out" -quiet \
+   'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
 app="$out/Build/Products/Release/CopyShelf.app"
-codesign --verify --strict --verbose=2 "$app"
+for arch in arm64 x86_64; do
+    xcrun lipo "$app/Contents/MacOS/CopyShelf" -verify_arch "$arch"
+done
+codesign --verify --strict --all-architectures --verbose=2 "$app"
 echo "$app"

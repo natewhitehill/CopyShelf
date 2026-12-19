@@ -7,11 +7,8 @@ mkdir -p "$out"
 out="$(cd "$out" && pwd)"
 image="$out/Install CopyShelf.dmg"
 [ ! -e "$image" ] || { echo "Choose a new output directory."; exit 1; }
-xcrun xcodebuild -project CopyShelf.xcodeproj -scheme CopyShelf -configuration Release \
-   -destination 'generic/platform=macOS' -derivedDataPath "$out/universal" -quiet \
-   'ARCHS=arm64 x86_64' ONLY_ACTIVE_ARCH=NO build
+Tools/build.sh "$out/universal"
 app="$out/universal/Build/Products/Release/CopyShelf.app"
-codesign --verify --strict --all-architectures "$app"
 stage="$(mktemp -d "$out/install.XXXXXXXX")"
 bundle="$stage/Install CopyShelf.app"
 mkdir -p "$bundle/Contents"/{MacOS,Helpers,Resources}

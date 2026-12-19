@@ -67,6 +67,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate, NSW
                     self?.store.selectFolder(suggested: folder)
                 }
             }
+        } else if store.createdLibrary && !store.shared {
+            DispatchQueue.main.async { [weak self] in self?.manage(nil) }
         }
         #endif
     }

@@ -32,6 +32,9 @@ enum QA {
             do {
                 await pause(450)
                 try store.commit(.starter)
+                check(store.library.snippets.isEmpty && !store.shared, "fresh library has no snippets or sync connection")
+                // Keep the installed copy's global shortcut available during QA.
+                store.setKey(HotKey(code: UInt32(kVK_ANSI_8), flags: UInt32(cmdKey | controlKey | optionKey | shiftKey)), for: "picker")
                 print("Login status before any interaction: \(store.login.rawValue)")
                 check(store.loadFailure == nil, "local application container available")
                 check(store.keyFailures.isEmpty, "global picker shortcut registration")
@@ -107,7 +110,8 @@ enum QA {
                 send(kVK_Escape)
                 check(state.folder == nil, "escape returns to root")
                 send(kVK_ANSI_1, modifiers: .command, text: "1")
-                check(board.string(forType: .string) == "https://cryptoslate.com/", "numbered quick copy")
+                check(board.string(forType: .string) == contact.text, "numbered quick copy")
+                board.clearContents()
                 store.onShortcut?(contact.id.uuidString)
                 check(board.string(forType: .string) == contact.text, "direct shortcut routing")
                 board.releaseGlobally()

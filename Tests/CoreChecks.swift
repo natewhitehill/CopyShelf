@@ -13,7 +13,15 @@ struct CoreChecks {
         defer { try? FileManager.default.removeItem(at: root) }
         var a = Library.starter
         var b = Library.starter
+        check(a.records.count == 2 && a.items.allSatisfy { $0.isFolder && $0.text.isEmpty }, "fresh libraries contain only empty folders")
+        check(a.folderList().map(\.path) == ["Work", "Personal"], "starter folders")
+        check(a == b, "stable folder IDs across new installations")
+        let fresh = root.appendingPathComponent("fresh.json")
+        try Snapshot.write(a, to: fresh)
+        check(try Snapshot.read(from: fresh).snippets.isEmpty, "no snippets are written on first launch")
         let work = a.folderList()[0].id
+        let link = Item(name: "Project link", text: "https://example.com/", parent: work, favorite: true)
+        try a.save(link, by: "A")
         let sub = Item.folder("Contacts", parent: work)
         let deep = Item.folder("Lisbon", parent: sub.id)
         try a.save(sub, by: "A")

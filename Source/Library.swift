@@ -53,7 +53,7 @@ struct Library: Equatable {
         (lhs.order, lhs.id.uuidString) < (rhs.order, rhs.id.uuidString)
     }
 
-    // Built-in examples have stable IDs so two fresh Macs merge without duplicates.
+    // Stable folder IDs keep two fresh Macs from creating duplicate folders.
     static var starter: Self {
         var result = Self()
         var work = Item.folder("Work")
@@ -61,10 +61,7 @@ struct Library: Equatable {
         var personal = Item.folder("Personal")
         personal.id = UUID(uuidString: "B6E9FF54-22D8-479C-AE27-4E63126951C4")!
         personal.order = 1
-        let website = Item(id: UUID(uuidString: "359FAF53-E3CD-4D2B-9DDF-735AD227DD9F")!,
-                           name: "CryptoSlate website", text: "https://cryptoslate.com/",
-                           parent: work.id, symbol: "globe", tint: "teal", favorite: true)
-        result.merge([work, personal, website])
+        result.merge([work, personal])
         return result
     }
 

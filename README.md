@@ -1,8 +1,20 @@
 # CopyShelf
 
-CopyShelf is a native menu bar app for macOS 26 or later. Click a saved link, email address, or reply to copy it, then paste with **Command + V**.
+CopyShelf is a native Mac menu bar app. Click a saved link, email address, or reply to copy it, then paste with **Command + V**.
 
-Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+**[Download CopyShelf.dmg](https://github.com/natewhitehill/CopyShelf/releases/latest/download/CopyShelf.dmg)** · [Release notes and checksum](https://github.com/natewhitehill/CopyShelf/releases/latest)
+
+## Install
+
+Requires **macOS 26 or later** on Apple silicon or Intel.
+
+1. Open **CopyShelf.dmg** and drag **CopyShelf** to **Applications**.
+2. Eject the disk image, then open **CopyShelf** from Applications.
+3. On first launch, click **New Snippet** in the empty library. After you close the window, look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+
+This build uses an ad hoc signature and has not been notarized by Apple. If macOS blocks the first launch, check the download against the release checksum. If you trust the app, follow [Apple’s instructions](https://support.apple.com/en-us/102445) for **System Settings → Privacy & Security → Open Anyway**.
+
+New libraries contain two empty folders, **Work** and **Personal**. Snippets stay on your Mac unless you choose a sync folder. Updating the app preserves your existing library.
 
 ## Screenshots
 
@@ -11,7 +23,7 @@ Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
   <img src="docs/screenshots/library-light.png" width="856" alt="CopyShelf library with six sample snippets, three favorites, and a Links folder nested inside Studio.">
 </picture>
 
-In this fictional studio’s library, clicking **Design review** in the picker or pressing **Control + Option + R** copies the full reply shown in the editor, including line breaks.
+The screenshots show fictional examples. In this demo, clicking **Design review** in the picker or pressing **Control + Option + R** copies the full reply shown in the editor, including line breaks.
 
 <p align="center">
   <picture>
@@ -24,24 +36,14 @@ In this fictional studio’s library, clicking **Design review** in the picker o
   </picture>
 </p>
 
-## Install on a second Mac
-
-The universal disk image supports Apple silicon and Intel Macs. The installer copies CopyShelf to the current user’s Applications folder. It leaves existing installations alone.
-
-1. In Finder, open **iCloud Drive → Documents → CopyShelf → Install CopyShelf.dmg**.
-2. Open **Install CopyShelf**, then click **Install & Open**.
-3. Check that the selected folder is **iCloud Drive → Documents → CopyShelf → CopyShelf Sync**. Click **Enable Sync**. Cancel to continue with a local library.
-4. Open **Manage** and check the number of snippets. After setup, eject the disk image. You can turn on **Launch at login** separately in Settings.
-
-If you already have the app or the folder is still downloading, use **Settings → Choose Sync Folder** when the files appear. Both Macs need access to the same private iCloud Drive folder. Each Mac grants folder access separately.
-
 ## Copy your first snippet
 
-1. Click the menu bar icon, or press **Control + Option + Space**.
-2. Choose **CryptoSlate website**. A checkmark briefly replaces the menu bar icon.
-3. Press **Command + V** to paste the URL in the app you were using.
+1. Choose **New Snippet**, give it a name, and enter the text you want to reuse.
+2. Click the star to pin it to Favorites, then click **Save Snippet**.
+3. In another app, press **Control + Option + Space** and click your snippet. A checkmark briefly replaces the menu bar icon.
+4. Press **Command + V** to paste.
 
-The title is a label. CopyShelf copies only the saved text, including line breaks and spaces. The website example and the Work and Personal folders are editable and removable.
+The title is a label. CopyShelf copies only the saved text, including line breaks and spaces.
 
 ## Save and organize text
 
@@ -79,15 +81,16 @@ CopyShelf writes your selection to the clipboard. It never keeps clipboard histo
 
 ## Project and checks
 
-The project uses SwiftUI, AppKit and Apple system frameworks. It has no third-party package dependencies. The supplied build is locally signed for personal use. It has no Developer ID notarization.
+The project uses SwiftUI, AppKit and Apple system frameworks. It has no third-party package dependencies.
 
 Open **CopyShelf.xcodeproj** in Xcode. The scripts use the full Xcode installation and put their products under the temporary directory by default.
 
 | Command from the project directory | Purpose |
 | --- | --- |
-| `Tools/build.sh` | Build and verify the release app |
-| `Tools/installer.sh` | Build a universal disk image and test the installer in a temporary directory |
+| `Tools/build.sh` | Build and verify the universal app |
+| `Tools/dmg.sh` | Package a fresh build and an Applications shortcut as CopyShelf.dmg, verify the image, and print its SHA-256 checksum |
+| `Tools/installer.sh` | Build and test a separate installer for setting up a second Mac with an existing iCloud library |
 | `Tools/check.sh` | Test the data model and sync with two simulated Macs |
 | `Tools/app-check.sh` | Run an isolated test build with a private pasteboard and temporary sample data |
 
-Quit the release app before running the app checks so the global shortcut is available. The QA target uses a separate bundle identifier. Its sample data resets on each test run.
+The QA target uses a separate bundle identifier and picker shortcut. Its sample data resets on each test run.

@@ -34,6 +34,7 @@ final class Store: ObservableObject {
     }
     let writer: String
     let directory: URL
+    private(set) var createdLibrary = false
     private var file: URL { directory.appendingPathComponent("Library.json") }
     private let prefs = UserDefaults.standard
     private var syncAgain = false
@@ -60,6 +61,7 @@ final class Store: ObservableObject {
             } else {
                 library = .starter
                 try Snapshot.write(library, to: file)
+                createdLibrary = true
             }
         } catch {
             loadFailure = "Couldn’t load the library. The original file has been left in place. " + error.localizedDescription
