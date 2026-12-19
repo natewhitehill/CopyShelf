@@ -1,6 +1,28 @@
 # CopyShelf
 
-CopyShelf is a native menu bar app for macOS 26 or later. Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+CopyShelf is a native menu bar app for macOS 26 or later. Click a saved link, email address, or reply to copy it, then paste with **Command + V**.
+
+Look for **two overlapping squares** near the clock. CopyShelf has no Dock icon.
+
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/library-dark.png">
+  <img src="docs/screenshots/library-light.png" width="856" alt="CopyShelf library with six sample snippets, three favorites, and a Links folder nested inside Studio.">
+</picture>
+
+In this fictional studio’s library, clicking **Design review** in the picker or pressing **Control + Option + R** copies the full reply shown in the editor, including line breaks.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/picker-dark.png">
+    <img src="docs/screenshots/picker-light.png" width="312" alt="Menu bar picker with search, favorite snippets, folders, and keyboard shortcuts.">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/editor-dark.png">
+    <img src="docs/screenshots/editor-light.png" width="449" alt="Snippet editor with the multiline Design review reply, its Replies folder, and its copy shortcut.">
+  </picture>
+</p>
 
 ## Install on a second Mac
 
