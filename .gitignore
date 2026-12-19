@@ -1,0 +1,32 @@
+# Xcode, macOS and local build products
+.DS_Store
+._*
+.build/
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.app/
+*.dSYM/
+*.xcarchive/
+*.zip
+*.dmg
+*.pkg
+
+# Personal snippet libraries and all device snapshots
+CopyShelf Sync/
+Library.json*
+shelf-*.json*
+*.icloud
+*.bookmark
+com.natewhitehill.CopyShelf*.plist
+
+# Local configuration and signing material
+.env
+.env.*
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.pem
+*.key
